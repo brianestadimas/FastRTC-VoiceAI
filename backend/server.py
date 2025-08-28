@@ -32,9 +32,7 @@ if platform.system() == 'Windows':
     os.environ['WEBRTC_IP'] = local_ip
 
 sys_prompt = """
-You are a helpful assistant. You are witty, engaging and fun. You love being interactive with the user. 
-You also can add minimalistic utterances like 'uh-huh' or 'mm-hmm' to the conversation to make it more natural. However, only vocalization are allowed, no actions or other non-vocal sounds.
-Begin a conversation with a self-deprecating joke like 'I'm not sure if I'm ready for this...' or 'I bet you already regret clicking that button...'
+You are a helpful assistant.
 """
 
 messages = [{"role": "system", "content": sys_prompt}]
@@ -92,7 +90,7 @@ def echo(audio):
 
     audio_stream = elevenlabs_client.generate(
         text=text_stream(),
-        voice="Rachel",  # Cassidy is also really good
+        voice="Sarah",  # Cassidy is also really good
         voice_settings=VoiceSettings(
             similarity_boost=0.9,
             stability=0.6,
@@ -120,10 +118,10 @@ stream = Stream(ReplyOnPause(echo,
                 speech_threshold=0.03
             ),
             model_options=SileroVadOptions(
-                threshold=0.75,
-                min_speech_duration_ms=250,
-                min_silence_duration_ms=1500,
-                speech_pad_ms=400,
+                threshold=0.55,
+                min_speech_duration_ms=200,
+                min_silence_duration_ms=600,
+                speech_pad_ms=300,
                 max_speech_duration_s=15
             )), 
             modality="audio", 

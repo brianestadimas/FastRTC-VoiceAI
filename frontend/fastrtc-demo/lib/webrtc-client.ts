@@ -115,7 +115,7 @@ export class WebRTCClient {
             await this.peerConnection.setLocalDescription(offer);
             
             // Use same-origin request to avoid CORS preflight
-            const response = await fetch('http://localhost:8000/webrtc/offer', {
+            const response = await fetch('https://4539c1bbf1fc.ngrok-free.app/webrtc/offer', {
                 method: 'POST',
                 headers: { 
                     'Content-Type': 'application/json',
